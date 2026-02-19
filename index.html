@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="MarketMind – Generative AI-Powered Sales & Marketing Intelligence Platform. Live Groq AI Assistant, content generation, lead scoring and more." />
+  <title>MarketMind | Generative AI Sales & Marketing Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- CANVAS BACKGROUND -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- CURSOR GLOW -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="19" stroke="url(#lg1)" stroke-width="2" />
+            <path d="M12 20 L20 12 L28 20 L20 28 Z" fill="url(#lg1)" opacity="0.85" />
+            <circle cx="20" cy="20" r="4" fill="#fff" />
+            <defs>
+              <linearGradient id="lg1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366f1" />
+                <stop offset="1" stop-color="#06b6d4" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span>Market<span class="logo-accent">Mind</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#ai-demo" class="nav-link">AI Demo</a></li>
+        <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+        <li><a href="#use-cases" class="nav-link">Use Cases</a></li>
+        <li><a href="#tech-stack" class="nav-link">Tech Stack</a></li>
+        <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+      </ul>
+      <div class="nav-actions" id="navActions">
+        <a href="#ai-demo" class="btn btn-outline">
+          <span class="live-dot"></span>Live AI Demo
+        </a>
+        <a href="#contact" class="btn btn-primary">Get Started</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+    <div class="hero-glow hero-glow-3"></div>
+    <div class="hero-mesh"></div>
+    <div class="container hero-container">
+      <div class="hero-left">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Powered by Groq · llama-3.3-70b-versatile · Real-time AI
+        </div>
+        <h1 class="hero-title">
+          The AI That
+          <span class="gradient-text type-wrap">
+            <span id="typewriterText">Closes Deals</span>
+          </span>
+          <br />For You
+        </h1>
+        <p class="hero-subtitle">
+          MarketMind fuses Groq-powered LLMs with your sales data to generate personalized campaigns, predict buyer
+          intent, and autonomously drive revenue — all in real-time.
+        </p>
+        <div class="hero-actions">
+          <a href="#ai-demo" class="btn btn-primary btn-lg btn-glow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+            Try Live AI Demo
+          </a>
+          <a href="#features" class="btn btn-ghost btn-lg">
+            Explore Features →
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-row"><span class="stat-number" data-target="340">0</span><span class="stat-unit">%</span>
+            </div>
+            <span class="stat-label">ROI Increase</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-row"><span class="stat-number" data-target="12">0</span><span class="stat-unit">x</span>
+            </div>
+            <span class="stat-label">Faster Campaigns</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-row"><span class="stat-number" data-target="98">0</span><span class="stat-unit">%</span>
+            </div>
+            <span class="stat-label">Lead Accuracy</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-row"><span class="stat-number" data-target="500">0</span><span class="stat-unit">+</span>
+            </div>
+            <span class="stat-label">Enterprises</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="dashboard-mockup">
+          <div class="mockup-header">
+            <div class="mockup-dots"><span></span><span></span><span></span></div>
+            <span class="mockup-title">MarketMind · Live Dashboard</span>
+            <span class="mockup-live"><span></span>LIVE</span>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-sidebar">
+              <div class="sidebar-item active">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="3" width="7" height="7" rx="1" fill="currentColor" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" fill="currentColor" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" fill="currentColor" opacity="0.4" />
+                  <rect x="14" y="14" width="7" height="7" rx="1" fill="currentColor" opacity="0.4" />
+                </svg>
+                Overview
+              </div>
+              <div class="sidebar-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="2" />
+                  <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2" />
+                </svg>
+                Leads
+              </div>
+              <div class="sidebar-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <polyline points="22,12 18,12 15,21 9,3 6,12 2,12" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" />
+                </svg>
+                Analytics
+              </div>
+              <div class="sidebar-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                AI Engine
+              </div>
+            </div>
+            <div class="mockup-main">
+              <div class="mockup-cards">
+                <div class="m-card">
+                  <span class="m-card-label">Revenue Forecast</span>
+                  <span class="m-card-value c-green">$2.4M</span>
+                  <span class="m-card-trend">▲ 24%</span>
+                </div>
+                <div class="m-card">
+                  <span class="m-card-label">Active Leads</span>
+                  <span class="m-card-value c-blue">1,847</span>
+                  <span class="m-card-trend">▲ 12%</span>
+                </div>
+              </div>
+              <div class="mockup-chart">
+                <div class="chart-bars">
+                  <div class="chart-bar" style="--h:40%"></div>
+                  <div class="chart-bar" style="--h:65%"></div>
+                  <div class="chart-bar" style="--h:50%"></div>
+                  <div class="chart-bar" style="--h:80%"></div>
+                  <div class="chart-bar" style="--h:60%"></div>
+                  <div class="chart-bar" style="--h:90%"></div>
+                  <div class="chart-bar active" style="--h:75%"></div>
+                </div>
+              </div>
+              <div class="mockup-ai-badge">
+                <span class="ai-pulse"></span>
+                Groq AI generating campaign copy...
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Floating cards around mockup -->
+        <div class="float-card float-card-1 reveal">
+          <div class="fc-icon">🎯</div>
+          <div><strong>Lead Scored</strong><br /><span>James D. — 94/100</span></div>
+        </div>
+        <div class="float-card float-card-2 reveal">
+          <div class="fc-icon">⚡</div>
+          <div><strong>Campaign Live</strong><br /><span>+340% engagement</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRUSTED BY ===== -->
+  <section class="trusted">
+    <div class="container">
+      <p class="trusted-label">Trusted by innovative teams worldwide</p>
+      <div class="trusted-logos">
+        <div class="trusted-logo">Salesforce</div>
+        <div class="trusted-logo">HubSpot</div>
+        <div class="trusted-logo">Stripe</div>
+        <div class="trusted-logo">Shopify</div>
+        <div class="trusted-logo">Notion</div>
+        <div class="trusted-logo">Slack</div>
+        <div class="trusted-logo">Figma</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Core Capabilities</div>
+        <h2 class="section-title">Everything to <span class="gradient-text">dominate your market</span></h2>
+        <p class="section-subtitle">From lead generation to closed deals — MarketMind automates your entire revenue
+          pipeline with Groq-powered Generative AI.</p>
+      </div>
+      <div class="features-grid">
+
+        <div class="feature-card reveal" style="--icon-color:#6366f1">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Groq AI Content Engine</h3>
+          <p>Auto-generate hyper-personalized email sequences, ad copy, and landing pages via llama-3.3-70b at blazing
+            speed.</p>
+          <ul class="feature-list">
+            <li>Groq llama-3.3-70b powered</li>
+            <li>Brand voice matching</li>
+            <li>A/B variant generation</li>
+          </ul>
+        </div>
+
+        <div class="feature-card reveal" style="--icon-color:#06b6d4">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M16 8v8m-8-5v5m4-9v9M3 21h18M3 10l9-7 9 7" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3>Predictive Lead Scoring</h3>
+          <p>ML models analyze thousands of behavioral signals to rank leads most likely to convert — powered by
+            real-time Groq inference.</p>
+          <ul class="feature-list">
+            <li>Real-time intent signals</li>
+            <li>ICP fit scoring</li>
+            <li>Churn risk detection</li>
+          </ul>
+        </div>
+
+        <div class="feature-card reveal" style="--icon-color:#a855f7">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5" />
+              <path
+                d="M3 12h3m12 0h3M12 3v3m0 12v3M5.636 5.636l2.121 2.121m8.485 8.485l2.121 2.121M5.636 18.364l2.121-2.121m8.485-8.485l2.121-2.121"
+                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Autonomous Campaign Orchestration</h3>
+          <p>Deploy multi-channel campaigns across email, LinkedIn, Google Ads orchestrated and optimized by AI agents
+            24/7.</p>
+          <ul class="feature-list">
+            <li>Omni-channel automation</li>
+            <li>Budget optimization</li>
+            <li>Real-time performance tuning</li>
+          </ul>
+        </div>
+
+        <div class="feature-card reveal" style="--icon-color:#f59e0b">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Revenue Intelligence & Forecasting</h3>
+          <p>Accurate revenue predictions, pipeline health scores, and deal risk analysis — all powered by AI trained on
+            your CRM data.</p>
+          <ul class="feature-list">
+            <li>90-day revenue forecast</li>
+            <li>Deal velocity tracking</li>
+            <li>Market sentiment analysis</li>
+          </ul>
+        </div>
+
+        <div class="feature-card reveal" style="--icon-color:#10b981">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"
+                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3>Conversational AI Sales Assistant</h3>
+          <p>Groq-powered chat agents qualify leads, answer questions, and book meetings — available 24/7 in 50+
+            languages.</p>
+          <ul class="feature-list">
+            <li>Natural language understanding</li>
+            <li>CRM-integrated scheduling</li>
+            <li>Multilingual support</li>
+          </ul>
+        </div>
+
+        <div class="feature-card reveal" style="--icon-color:#ef4444">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke="currentColor" stroke-width="1.5" />
+              <path
+                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </div>
+          <h3>Competitive Intelligence Monitor</h3>
+          <p>Track competitor moves, pricing changes, and customer sentiment in real-time — so you're always one step
+            ahead.</p>
+          <ul class="feature-list">
+            <li>Competitor benchmarking</li>
+            <li>Social listening</li>
+            <li>Win/loss analysis</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LIVE GROQ AI DEMO ===== -->
+  <section class="ai-demo section" id="ai-demo">
+    <div class="ai-demo-glow"></div>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge groq-badge">
+          <span class="live-dot"></span>
+          Powered by Groq · llama-3.3-70b-versatile
+        </div>
+        <h2 class="section-title">Experience the<br /><span class="gradient-text">AI in action — live</span></h2>
+        <p class="section-subtitle">Enter your Groq API key and interact with real AI. Generate marketing copy, score
+          leads, ask anything about your go-to-market strategy.</p>
+      </div>
+
+      <!-- API Key Setup -->
+      <div class="api-key-box" id="apiKeyBox">
+        <div class="api-key-inner">
+          <div class="api-key-icon">🔑</div>
+          <h3>Connect Groq API</h3>
+          <p>Get your free API key at <a href="https://console.groq.com" target="_blank"
+              rel="noopener">console.groq.com</a> — free tier available, no credit card required.</p>
+          <div class="api-key-row">
+            <input type="password" id="groqApiKey" placeholder="gsk_..." class="api-key-input" />
+            <button class="btn btn-primary" id="connectGroqBtn">Connect</button>
+          </div>
+          <p class="api-key-note">🔒 Key is stored locally in your browser only. Never sent to our servers.</p>
+        </div>
+      </div>
+
+      <!-- AI Demo Tabs -->
+      <div class="ai-demo-panel" id="aiDemoPanel" style="display:none">
+        <!-- Groq connected banner -->
+        <div class="groq-connected-banner">
+          <span class="live-dot"></span>
+          <strong>Groq AI Connected</strong> — llama-3.3-70b-versatile
+          <button class="disconnect-btn" id="disconnectBtn">Disconnect</button>
+        </div>
+
+        <div class="ai-tabs-nav">
+          <button class="ai-tab-btn active" data-aitab="chat">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="currentColor"
+                stroke-width="2" />
+            </svg>
+            AI Marketing Chat
+          </button>
+          <button class="ai-tab-btn" data-aitab="generator">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+            Content Generator
+          </button>
+          <button class="ai-tab-btn" data-aitab="scorer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M16 8v8m-8-5v5m4-9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            Lead Scorer
+          </button>
+        </div>
+
+        <!-- CHAT -->
+        <div class="ai-panel active" id="ai-panel-chat">
+          <div class="chat-messages" id="chatMessages">
+            <div class="chat-msg bot">
+              <div class="chat-avatar bot-avatar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="chat-bubble">
+                <strong>MarketMind AI</strong>
+                <p>👋 Hello! I'm your AI marketing strategist powered by Groq. Ask me anything about:<br />
+                  <br />• 📧 Writing cold email sequences<br />
+                  • 🎯 Lead qualification strategies<br />
+                  • 📊 Campaign optimization<br />
+                  • 🚀 Go-to-market tactics<br />
+                  <br />What can I help you with today?
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-row">
+            <div class="chat-suggestions">
+              <button class="suggestion-chip"
+                data-msg="Write me a cold email subject line for a B2B SaaS product targeting CTOs">✍️ Cold email
+                ideas</button>
+              <button class="suggestion-chip" data-msg="What are the top 5 signs a lead is ready to buy?">🎯 Lead intent
+                signals</button>
+              <button class="suggestion-chip" data-msg="Give me a 30-day content marketing plan for a tech startup">📅
+                Content plan</button>
+            </div>
+            <div class="chat-input-wrap">
+              <input type="text" id="chatInput" placeholder="Ask anything about sales & marketing..." />
+              <button class="chat-send-btn" id="chatSendBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTENT GENERATOR -->
+        <div class="ai-panel" id="ai-panel-generator">
+          <div class="gen-layout">
+            <div class="gen-form">
+              <h3>Generate Marketing Content</h3>
+              <div class="form-group">
+                <label>Content Type</label>
+                <div class="content-type-grid">
+                  <button class="content-type-btn active" data-type="email">📧 Cold Email</button>
+                  <button class="content-type-btn" data-type="linkedin">💼 LinkedIn DM</button>
+                  <button class="content-type-btn" data-type="adcopy">🎯 Ad Copy</button>
+                  <button class="content-type-btn" data-type="social">📱 Social Posts</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="genCompany">Your Company</label>
+                <input type="text" id="genCompany" placeholder="e.g. TechStart Inc." />
+              </div>
+              <div class="form-group">
+                <label for="genProduct">Product / Service</label>
+                <input type="text" id="genProduct" placeholder="e.g. AI-powered CRM software" />
+              </div>
+              <div class="form-group">
+                <label for="genAudience">Target Audience</label>
+                <input type="text" id="genAudience" placeholder="e.g. VP Sales at Series B SaaS companies" />
+              </div>
+              <div class="form-group">
+                <label for="genTone">Tone</label>
+                <select id="genTone">
+                  <option value="professional">Professional</option>
+                  <option value="conversational">Conversational</option>
+                  <option value="bold & confident">Bold & Confident</option>
+                  <option value="empathetic">Empathetic</option>
+                  <option value="playful">Playful</option>
+                </select>
+              </div>
+              <button class="btn btn-primary btn-full" id="generateBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+                Generate with Groq AI
+              </button>
+            </div>
+            <div class="gen-output">
+              <div class="gen-output-header">
+                <h3>Generated Content</h3>
+                <button class="copy-btn" id="copyBtn" style="display:none">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2" />
+                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" stroke="currentColor"
+                      stroke-width="2" />
+                  </svg>
+                  Copy
+                </button>
+              </div>
+              <div class="gen-result" id="genResult">
+                <div class="gen-placeholder">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" opacity="0.2">
+                    <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke="currentColor" stroke-width="1.5" />
+                  </svg>
+                  <p>Fill in the form and click Generate to create AI-powered marketing content using Groq.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEAD SCORER -->
+        <div class="ai-panel" id="ai-panel-scorer">
+          <div class="gen-layout">
+            <div class="gen-form">
+              <h3>AI Lead Intelligence</h3>
+              <div class="form-group">
+                <label for="leadName">Contact Name</label>
+                <input type="text" id="leadName" placeholder="e.g. Sarah Johnson" />
+              </div>
+              <div class="form-group">
+                <label for="leadCompany">Company</label>
+                <input type="text" id="leadCompany" placeholder="e.g. Acme Corp" />
+              </div>
+              <div class="form-group">
+                <label for="leadRole">Role / Title</label>
+                <input type="text" id="leadRole" placeholder="e.g. VP of Marketing" />
+              </div>
+              <div class="form-group">
+                <label for="leadIndustry">Industry</label>
+                <input type="text" id="leadIndustry" placeholder="e.g. B2B SaaS" />
+              </div>
+              <div class="form-group">
+                <label for="leadSize">Company Size</label>
+                <select id="leadSize">
+                  <option>1-10</option>
+                  <option>11-50</option>
+                  <option selected>51-200</option>
+                  <option>201-1000</option>
+                  <option>1000+</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="leadNotes">Notes / Context</label>
+                <textarea id="leadNotes" rows="3"
+                  placeholder="e.g. Downloaded our whitepaper, visited pricing page 3x"></textarea>
+              </div>
+              <button class="btn btn-primary btn-full" id="analyzeLeadBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M16 8v8m-8-5v5m4-9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                Analyze with Groq AI
+              </button>
+            </div>
+            <div class="gen-output">
+              <div class="gen-output-header">
+                <h3>Lead Intelligence Report</h3>
+              </div>
+              <div class="gen-result" id="leadResult">
+                <div class="gen-placeholder">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" opacity="0.2">
+                    <path d="M16 8v8m-8-5v5m4-9v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                  <p>Enter lead details and let Groq AI analyze intent, ICP fit, and recommend the best outreach
+                    strategy.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how-it-works section" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">The Process</div>
+        <h2 class="section-title">From data to <span class="gradient-text">closed deals in minutes</span></h2>
+        <p class="section-subtitle">MarketMind's Groq-powered AI ingests your data, learns your market, and autonomously
+          executes strategies that drive revenue.</p>
+      </div>
+      <div class="steps-container">
+        <div class="step-line"></div>
+        <div class="step reveal">
+          <div class="step-number">01</div>
+          <div class="step-content">
+            <h3>Connect Your Data</h3>
+            <p>Integrate your CRM, marketing tools, website analytics, and ad platforms with 200+ native connectors in
+              minutes.</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-icon-wrap" style="--c:#6366f1">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-number">02</div>
+          <div class="step-content">
+            <h3>Groq AI Learns & Analyzes</h3>
+            <p>Groq's ultra-fast llama-3.3-70b model analyzes customer journeys, market trends, and conversion patterns
+              at real-time speed.</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-icon-wrap" style="--c:#06b6d4">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" />
+                <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-number">03</div>
+          <div class="step-content">
+            <h3>Generate & Execute</h3>
+            <p>MarketMind autonomously generates personalized content, scores leads, and executes outreach — all while
+              continuously improving.</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-icon-wrap" style="--c:#a855f7">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-number">04</div>
+          <div class="step-content">
+            <h3>Measure & Scale</h3>
+            <p>Real-time dashboards show exactly what's driving revenue. Scale winning campaigns instantly with one
+              click.</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-icon-wrap" style="--c:#10b981">
+              <svg viewBox="0 0 24 24" fill="none">
+                <polyline points="22,7 13.5,15.5 8.5,10.5 2,17" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <polyline points="16,7 22,7 22,13" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== USE CASES ===== -->
+  <section class="use-cases section" id="use-cases">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Use Cases</div>
+        <h2 class="section-title">Built for every <span class="gradient-text">revenue team</span></h2>
+        <p class="section-subtitle">Whether you're a startup or enterprise, MarketMind adapts to your workflow and
+          amplifies impact.</p>
+      </div>
+      <div class="tabs-container">
+        <div class="tabs-nav">
+          <button class="tab-btn active" data-tab="b2b">B2B Sales</button>
+          <button class="tab-btn" data-tab="marketing">Agencies</button>
+          <button class="tab-btn" data-tab="ecommerce">E-Commerce</button>
+          <button class="tab-btn" data-tab="saas">SaaS</button>
+        </div>
+        <div class="tabs-content">
+          <div class="tab-panel active" id="tab-b2b">
+            <div class="tab-inner">
+              <div class="tab-text">
+                <h3>Close More Deals, Faster</h3>
+                <p>Equip your reps with AI-generated personalized outreach, real-time prospect intelligence, and
+                  predictive deal scoring.</p>
+                <ul class="tab-list">
+                  <li>Auto-generate personalized cold emails & LinkedIn messages</li>
+                  <li>AI-powered objection handling suggestions</li>
+                  <li>Deal risk alerts before opportunities go cold</li>
+                  <li>Meeting summarization & next-step automation</li>
+                </ul>
+                <a href="#ai-demo" class="btn btn-primary">Try AI Demo →</a>
+              </div>
+              <div class="tab-visual">
+                <div class="usecase-card">
+                  <div class="uc-header"><span class="uc-badge uc-green">Lead Score: 94/100</span></div>
+                  <div class="uc-prospect">
+                    <div class="uc-avatar">JD</div>
+                    <div><strong>James Davidson</strong><span>CTO · TechVentures Inc.</span></div>
+                  </div>
+                  <div class="uc-email">
+                    <div class="uc-email-tag">Groq AI Generated</div>
+                    <p>"Hi James, I noticed TechVentures recently expanded to 3 new markets. Based on your growth
+                      trajectory, I'd love to show you how MarketMind helped similar CTOs reduce CAC by 40%..."</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" id="tab-marketing">
+            <div class="tab-inner">
+              <div class="tab-text">
+                <h3>10x Your Agency Output</h3>
+                <p>Deliver more campaigns for more clients — AI handles brief-to-execution in minutes, not weeks.</p>
+                <ul class="tab-list">
+                  <li>Instant multi-channel campaign creation</li>
+                  <li>AI creative brief interpretation</li>
+                  <li>Automated client performance reports</li>
+                  <li>Brand voice preservation across clients</li>
+                </ul>
+                <a href="#ai-demo" class="btn btn-primary">Try AI Demo →</a>
+              </div>
+              <div class="tab-visual">
+                <div class="usecase-card">
+                  <div class="uc-header"><span class="uc-badge uc-purple">Campaign Generated</span></div>
+                  <div class="campaign-grid">
+                    <div class="camp-item">
+                      <div class="camp-icon">📧</div><span>Email Series (5)</span>
+                    </div>
+                    <div class="camp-item">
+                      <div class="camp-icon">📱</div><span>Social Posts (12)</span>
+                    </div>
+                    <div class="camp-item">
+                      <div class="camp-icon">🎯</div><span>Ad Copies (8)</span>
+                    </div>
+                    <div class="camp-item">
+                      <div class="camp-icon">📄</div><span>Landing Page</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" id="tab-ecommerce">
+            <div class="tab-inner">
+              <div class="tab-text">
+                <h3>Personalized Shopping at Scale</h3>
+                <p>Drive revenue with AI-powered recommendations, dynamic pricing, and personalized email flows.</p>
+                <ul class="tab-list">
+                  <li>Dynamic product recommendation engine</li>
+                  <li>AI-optimized pricing strategies</li>
+                  <li>Personalized abandoned cart flows</li>
+                  <li>Customer lifetime value maximization</li>
+                </ul>
+                <a href="#ai-demo" class="btn btn-primary">Try AI Demo →</a>
+              </div>
+              <div class="tab-visual">
+                <div class="usecase-card">
+                  <div class="uc-header"><span class="uc-badge uc-amber">Revenue Impact</span></div>
+                  <div class="revenue-stats">
+                    <div class="rev-stat"><span class="rev-num">+68%</span><span>Conversion Rate</span></div>
+                    <div class="rev-stat"><span class="rev-num">+42%</span><span>Avg. Order Value</span></div>
+                    <div class="rev-stat"><span class="rev-num">-35%</span><span>Cart Abandonment</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" id="tab-saas">
+            <div class="tab-inner">
+              <div class="tab-text">
+                <h3>Accelerate Product-Led Growth</h3>
+                <p>Identify expansion opportunities within existing accounts and predict churn before it happens.</p>
+                <ul class="tab-list">
+                  <li>Product usage-based lead scoring</li>
+                  <li>Churn prediction & prevention</li>
+                  <li>Automated expansion revenue campaigns</li>
+                  <li>Feature adoption nudge campaigns</li>
+                </ul>
+                <a href="#ai-demo" class="btn btn-primary">Try AI Demo →</a>
+              </div>
+              <div class="tab-visual">
+                <div class="usecase-card">
+                  <div class="uc-header"><span class="uc-badge uc-cyan">Churn Alert</span></div>
+                  <div class="churn-alert">
+                    <div class="churn-icon">⚠️</div>
+                    <div><strong>3 accounts at risk</strong>
+                      <p>AI detected usage drop-off. Automated re-engagement campaign launched.</p>
+                    </div>
+                  </div>
+                  <div class="churn-bar">
+                    <div class="churn-fill" style="width:72%"></div>
+                  </div>
+                  <span class="churn-label">72% predicted retention with intervention</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TECH STACK ===== -->
+  <section class="tech-stack section" id="tech-stack">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Technology</div>
+        <h2 class="section-title">Built on <span class="gradient-text">enterprise-grade AI</span></h2>
+        <p class="section-subtitle">MarketMind is powered by Groq's ultra-fast inference engine alongside the most
+          advanced AI technologies for reliability at scale.</p>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-card reveal groq-card" data-delay="0">
+          <div class="tech-icon" style="background:linear-gradient(135deg,#f97316,#fb923c44)">
+            <span style="color:#f97316;font-weight:900;font-size:1rem;">GROQ</span>
+          </div>
+          <h4>Groq LPU™ Inference</h4>
+          <p>llama-3.3-70b-versatile running at 800+ tokens/sec for real-time AI responses</p>
+          <div class="tech-tag">⚡ 18x Faster than GPUs</div>
+        </div>
+        <div class="tech-card reveal" data-delay="100">
+          <div class="tech-icon" style="background:linear-gradient(135deg,#10a37f22,#10a37f44)">
+            <span style="color:#10a37f;font-weight:800;">GPT</span>
+          </div>
+          <h4>OpenAI GPT-4o</h4>
+          <p>Advanced language generation for multimodal analysis and complex reasoning tasks</p>
+        </div>
+        <div class="tech-card reveal" data-delay="200">
+          <div class="tech-icon" style="background:linear-gradient(135deg,#7c3aed22,#7c3aed44)">
+            <span style="color:#7c3aed;font-weight:800;">RAG</span>
+          </div>
+          <h4>RAG Architecture</h4>
+          <p>Retrieval-Augmented Generation for grounded, accurate marketing insights</p>
+        </div>
+        <div class="tech-card reveal" data-delay="300">
+          <div class="tech-icon" style="background:linear-gradient(135deg,#f5972222,#f5972244)">
+            <span style="color:#f59722;font-weight:800;">VDB</span>
+          </div>
+          <h4>Vector Database</h4>
+          <p>Pinecone-powered semantic search for instant customer segment matching</p>
+        </div>
+        <div class="tech-card reveal" data-delay="400">
+          <div class="tech-icon" style="background:linear-gradient(135deg,#06b6d422,#06b6d444)">
+            <span style="color:#06b6d4;font-weight:800;">ML</span>
+          </div>
+          <h4>Predictive ML</h4>
+          <p>XGBoost & neural networks for lead scoring and revenue forecasting</p>
+        </div>
+        <div class="tech-card reveal" data-delay="500">
+          <div class="tech-icon" style="background:linear-gradient(135deg,#ef444422,#ef444444)">
+            <span style="color:#ef4444;font-weight:800;">API</span>
+          </div>
+          <h4>200+ Integrations</h4>
+          <p>Salesforce, HubSpot, Marketo, Google Ads, Meta, LinkedIn & more</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials section" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Testimonials</div>
+        <h2 class="section-title">Loved by <span class="gradient-text">revenue leaders</span></h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testi-card reveal">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"MarketMind completely transformed our outbound. Our SDRs are closing 3x more deals
+            with half the effort. The Groq-powered sequences are indistinguishable from our best reps — except they
+            never sleep."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#6366f1,#a855f7)">SR</div>
+            <div><strong>Sarah Reynolds</strong><span>VP of Sales · Nexus Cloud</span></div>
+          </div>
+        </div>
+        <div class="testi-card reveal featured-testi">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"We replaced 4 separate marketing tools with MarketMind and cut our MarTech spend by
+            60%. The Groq AI doesn't just automate — it thinks. Our campaign quality has never been higher."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#06b6d4,#6366f1)">MC</div>
+            <div><strong>Marcus Chen</strong><span>CMO · Avalon Technologies</span></div>
+          </div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"The Groq-powered forecasting is scary accurate. It predicted our churn risk accounts
+            better than our entire CS team. We prevented $800K in potential lost revenue in the first 2 weeks."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#10b981,#06b6d4)">AP</div>
+            <div><strong>Anika Patel</strong><span>Head of Growth · DataStream</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA / CONTACT ===== -->
+  <section class="cta-section section" id="contact">
+    <div class="cta-glow"></div>
+    <div class="container">
+      <div class="cta-box">
+        <div class="cta-content">
+          <div class="section-badge">Get Started Today</div>
+          <h2 class="cta-title">Ready to transform your <span class="gradient-text">revenue engine?</span></h2>
+          <p class="cta-subtitle">Join 500+ companies using MarketMind to outperform competition. No credit card
+            required.</p>
+          <form class="cta-form" id="ctaForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" placeholder="John Smith" required />
+              </div>
+              <div class="form-group">
+                <label for="workEmail">Work Email</label>
+                <input type="email" id="workEmail" placeholder="john@company.com" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="company">Company</label>
+                <input type="text" id="company" placeholder="Your Company" required />
+              </div>
+              <div class="form-group">
+                <label for="teamSize">Team Size</label>
+                <select id="teamSize">
+                  <option>Select size</option>
+                  <option>1-10</option>
+                  <option>11-50</option>
+                  <option>51-200</option>
+                  <option>200+</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              Request Free Demo
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+          </form>
+        </div>
+        <div class="cta-features">
+          <div class="cta-feat"><span>✓</span>14-day free trial</div>
+          <div class="cta-feat"><span>✓</span>No credit card required</div>
+          <div class="cta-feat"><span>✓</span>Setup in under 30 minutes</div>
+          <div class="cta-feat"><span>✓</span>Dedicated onboarding team</div>
+          <div class="cta-feat"><span>✓</span>SOC 2 Type II certified</div>
+          <div class="cta-feat"><span>✓</span>Groq-powered AI engine</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <div class="logo-icon">
+              <svg viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="19" stroke="url(#lg2)" stroke-width="2" />
+                <path d="M12 20 L20 12 L28 20 L20 28 Z" fill="url(#lg2)" opacity="0.8" />
+                <circle cx="20" cy="20" r="4" fill="#fff" />
+                <defs>
+                  <linearGradient id="lg2" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#6366f1" />
+                    <stop offset="1" stop-color="#06b6d4" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span>Market<span class="logo-accent">Mind</span></span>
+          </a>
+          <p>Generative AI–Powered Sales & Marketing Intelligence Platform. Built on Groq for real-time performance.</p>
+          <div class="footer-social">
+            <a href="#" class="social-link" aria-label="Twitter">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 01-1.93.07 4.28 4.28 0 004 2.98 8.521 8.521 0 01-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z" />
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </a>
+            <a href="https://console.groq.com" target="_blank" class="social-link" aria-label="Groq">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-links-section">
+          <div class="footer-col">
+            <h5>Product</h5>
+            <ul>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#ai-demo">AI Demo</a></li>
+              <li><a href="#how-it-works">How It Works</a></li>
+              <li><a href="#">Pricing</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Solutions</h5>
+            <ul>
+              <li><a href="#">B2B Sales</a></li>
+              <li><a href="#">Marketing Agencies</a></li>
+              <li><a href="#">E-Commerce</a></li>
+              <li><a href="#">SaaS Growth</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Resources</h5>
+            <ul>
+              <li><a href="#">Documentation</a></li>
+              <li><a href="#">API Reference</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Case Studies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Company</h5>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Press</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 MarketMind AI, Inc. All rights reserved. Powered by <a href="https://groq.com" target="_blank"
+            style="color:var(--indigo)">Groq</a>.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SUCCESS TOAST -->
+  <div class="toast" id="toast">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <path d="M22 11.08V12a10 10 0 11-5.93-9.14" stroke="#10b981" stroke-width="2" stroke-linecap="round" />
+      <polyline points="22,4 12,14.01 9,11.01" stroke="#10b981" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" />
+    </svg>
+    Demo request sent! We'll contact you within 24 hours.
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
